@@ -1,0 +1,38 @@
+{
+  "manifest_version": 3,
+  "name": "Polar HR Badge for Yahoo! News",
+  "version": "1.2.2",
+  "description": "Displays real-time heart-rate from Polar Verity Sense on Yahoo!ニュースの記事に反映します。",
+
+  "host_permissions": ["ws://127.0.0.1/*"],
+  "permissions":      ["tabs"],
+
+  "background": {
+    "service_worker": "background.js"
+  },
+
+  "content_scripts": [
+    {
+      "matches": ["*://*.yahoo.co.jp/*"],   
+      "all_frames": true,
+      "run_at":    "document_end",
+      "js": ["content_script.js"]           
+    },
+    {
+      "matches": ["<all_urls>"],                
+      "exclude_matches": ["*://*.yahoo.co.jp/*"],
+      "all_frames": false,
+      "run_at": "document_end",
+      "js": ["content_simple.js"]
+    }
+  ],
+
+  "web_accessible_resources": [
+    {
+      "resources": ["socket.io.min.js"],
+      "matches":   ["<all_urls>"]
+    }
+  ],
+
+  "action": { "default_title": "Polar HR Badge" }
+}
